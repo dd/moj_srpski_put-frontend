@@ -1,10 +1,29 @@
 <template>
-	<RouterView />
+	<component :is="layoutComponent" >
+		<RouterView />
+	</component>
 </template>
 
 
 <script setup>
+import { computed, defineAsyncComponent, watch, onMounted, onUnmounted } from 'vue';
 import { RouterView } from 'vue-router';
+
+import { useAppStore, LAYOUT_EMPTY } from '@/shared/model/appStore';
+
+const LayoutDefault = defineAsyncComponent(() => import('@/shared/layouts/LayoutDefault.vue'));
+const LayoutEmpty = defineAsyncComponent(() => import('@/shared/layouts/LayoutEmpty.vue'));
+
+
+const appStore = useAppStore();
+
+const layoutComponent = computed(() => {
+	if (appStore.layout === LAYOUT_EMPTY) {
+		return LayoutEmpty;
+	}
+
+	return LayoutDefault;
+});
 </script>
 
 

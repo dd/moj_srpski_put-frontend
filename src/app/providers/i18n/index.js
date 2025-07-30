@@ -15,20 +15,30 @@ const i18n = createI18n({
 
 export default i18n;
 
-export const localeMap = {
-	'sr': 'sr-Cyrl',
-	'sr-cyrl': 'sr-Cyrl',
-	'sr-latn': 'sr-Latn',
-	'ru': 'ru',
-	'en': 'en',
-};
-
 export const availableLocales = [
-	{ code: 'ru', label: '🇷🇺 Русский' },
-	{ code: 'en', label: '🇬🇧 English' },
-	{ code: 'sr-Cyrl', label: '🇷🇸 Српски (ћирилица)' },
-	{ code: 'sr-Latn', label: '🇷🇸 Srpski (latinica)' },
+	{
+		code: 'ru',
+		label: 'Русский',
+		labelWithFlag: '🇷🇺 Русский',
+	},
+	{
+		code: 'en',
+		label: 'English',
+		labelWithFlag: '🇬🇧 English',
+	},
+	{
+		code: 'sr-cyrl',
+		label: 'Српски (ћирилица)',
+		labelWithFlag: '🇷🇸 Српски (ћирилица)',
+	},
+	{
+		code: 'sr-latn',
+		label: 'Srpski (latinica)',
+		labelWithFlag: '🇷🇸 Srpski (latinica)',
+	},
 ];
+
+export const availableLocalesCodes = availableLocales.map(locale => locale.code);
 
 const loadedLanguages = new Set();
 

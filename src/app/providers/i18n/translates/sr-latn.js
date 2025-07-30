@@ -1,8 +1,11 @@
 export default {
 	title: 'Moj srpski put',
 	pages: {
+		home: {
+			contents: 'Sadržaj',
+		},
 		alphabet: {
-			title: 'Srpska azbuka',
+			title: 'Azbuka: Ćirilica i latinica',
 		},
 	},
 };

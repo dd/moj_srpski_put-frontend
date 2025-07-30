@@ -1,27 +1,25 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import i18n, { localeMap, loadLocaleMessages, defaultLanguage } from '@/app/providers/i18n';
+import i18n, { availableLocalesCodes, loadLocaleMessages, defaultLanguage } from '@/app/providers/i18n';
 
 
 const rawRoutes = [
 	{
 		path: '',
-		name: 'Home',
+		name: 'home',
 		component: () => import('@/pages/HomePage.vue'),
 	},
 	{
 		path: 'alphabet',
-		name: 'Alphabet',
+		name: 'alphabet',
 		component: () => import('@/pages/AlphabetPage.vue'),
 	},
 ];
-
-const supportedLocales = Object.keys(localeMap)
 
 const router = createRouter({
 	history: createWebHistory(import.meta.env.BASE_URL),
 	routes: [
 		{
-			path: `/:locale(${supportedLocales.join('|')})`,
+			path: `/:locale(${availableLocalesCodes.join('|')})`,
 			children: rawRoutes,
 		},
 		{
@@ -39,14 +37,29 @@ const router = createRouter({
 });
 
 router.beforeEach(async (to, from, next) => {
+	const urlLocale = to.params.locale?.toString();
+	let actualLocale = urlLocale.toLowerCase();
+	if (!availableLocalesCodes.includes(actualLocale)) {
+		actualLocale = defaultLanguage;
+	}
+	/* Редирект на правильную локаль */
+	if (urlLocale != actualLocale) {
+		next({
+			name: to.name,
+			params: {
+				...to.params,
+				locale: actualLocale,
+			},
+			query: to.query,
+		});
+		return;
+	}
 	/* Загрузка выбранной локали */
-	const urlLocale = to.params.locale?.toString().toLowerCase();
-	const targetLocale = localeMap[urlLocale] || defaultLanguage;
-	await loadLocaleMessages(targetLocale);
+	await loadLocaleMessages(urlLocale);
 	/* Переключение на выбранную локаль */
-	i18n.global.locale.value = targetLocale;
+	i18n.global.locale.value = urlLocale;
 
 	next();
-})
+});
 
 export default router;
