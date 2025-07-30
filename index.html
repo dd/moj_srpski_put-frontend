@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<link rel="icon" href="/favicon.ico">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Мој Српски Пут</title>
+		<style>
+			@reference "@/shared/styles/main.css";
+
+			:root {
+				color-scheme: light dark;
+
+				-moz-osx-font-smoothing: grayscale;
+				-webkit-font-smoothing: antialiased;
+				font-weight: 400;
+				line-height: 1.43em;
+				letter-spacing: 0.015em;
+				font-family: theme(font.sans);
+
+				color: light-dark(theme(colors.gray.500), theme(colors.gray.400));
+				background-color: light-dark(theme(colors.white), theme(colors.gray.900));
+
+				&.dark {
+					color-scheme: only dark;
+				}
+
+				&.light {
+					color-scheme: only light;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div id="app"></div>
+		<script type="module" src="/src/main.js"></script>
+	</body>
+</html>
