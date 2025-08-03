@@ -14,6 +14,9 @@ export const SCHEME_CODE_AUTO = 'auto';
 export const SCHEME_CODE_DARK = 'dark';
 export const SCHEME_CODE_LIGHT = 'light';
 
+export const ALPHABET_CYR = 'cyr';
+export const ALPHABET_LAT = 'lat';
+
 const _parseScheme = (value) => {
 	if (value === SCHEME_CODE_DARK || value === SCHEME_CODE_LIGHT) {
 		return value;
@@ -44,8 +47,19 @@ export const useAppStore = defineStore('application', {
 			// scrollDirection: null,
 			loading: true,
 			// scheme: null,
-			scheme: useStorage('staya_dashboard-scheme', SCHEME_CODE_LIGHT),
+			scheme: useStorage('msp_dashboard-scheme', SCHEME_CODE_LIGHT),
+			alphabet: useStorage('msp_dashboard-alphabet', ALPHABET_CYR),
 		};
+	},
+
+	getters: {
+		alphabetCodeAsLocal(state) {
+			if (state.alphabet === ALPHABET_LAT) {
+				return 'sr-latn';
+			}
+
+			return 'sr-cyrl';
+		},
 	},
 
 	actions: {

@@ -1,29 +1,14 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-@utility layout-centering {
-	margin: 0 auto;
-	width: ;
-}
-
-@theme {
-	/*--msp-layout-centering-width: calc();*/
-	/*--msp-layout-centering-maxwidth: calc();*/
-	--spacing-layout-max-width: 1800px;
-}
-
-:root {
-	/* centering in layout */
-	--sd-layout-centering-width: calc(100% - theme('spacing.2') * 2);
-	--sd-layout-centering-maxwidth: calc(theme('spacing.layout-max-width') - theme('spacing.2') * 2);
-
-	@screen md {
-		--sd-layout-centering-width: calc(100% - theme('spacing.3') * 2);
-		--sd-layout-centering-maxwidth: calc(theme('spacing.layout-max-width') - theme('spacing.3') * 2);
-	}
-}
+@import './parts/presets.css';
+@import './parts/base.css';
+@import './parts/layouts';
 
 
-/*@import './base.css';
+
+
+
+/*
 
 #app {
 	max-width: 1280px;

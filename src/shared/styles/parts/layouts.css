@@ -1,0 +1,56 @@
+.layout-default {
+	display: flex;
+	box-sizing: border-box;
+	flex-direction: column;
+	@apply gap-3;
+	min-height: 100vh;
+
+	@screen md {
+		@apply gap-4;
+	}
+
+	> .breadcrumbs {
+		@apply layout-centering;
+	}
+
+	.footer-panel {
+		.fp-container {
+			padding-top: 0;
+		}
+	}
+}
+
+.ld-content {
+	flex-grow: 1;
+
+	&.ld-centered {
+		@apply layout-centering;
+	}
+
+	&.ld-gapy {
+		display: flex;
+		box-sizing: border-box;
+		flex-direction: column;
+		@apply gap-3;
+
+		@screen md {
+			@apply gap-4;
+		}
+	}
+
+	> :first-child {
+		margin-top: 0;
+	}
+
+	> :last-child {
+		margin-bottom: 0;
+	}
+
+	> h1 {
+		@apply mt-3;
+
+		@screen md {
+			@apply mt-4;
+		}
+	}
+}
